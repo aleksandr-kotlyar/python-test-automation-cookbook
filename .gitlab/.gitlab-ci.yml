@@ -1,4 +1,4 @@
-image: python:3.14-alpine
+image: python:3.15-alpine
 
 default:
   tags:
@@ -32,6 +32,7 @@ variables:
   ## suits
   TESTS: 'src/test --ignore=src/test/old_ctc --ignore=src/test/moretv'
   ## Allure
+  ALLURE_VERSION: "2.46.2"
   ALLURE_DIR: $CI_JOB_ID
   ALLURE_REPORT_PATH: $CI_PROJECT_NAME!$ENVIRONMENT!$CI_COMMIT_REF_NAME!$CI_JOB_ID
   ## Slack

@@ -1,6 +1,7 @@
-# openjdk-14-allure-2.13.1
-FROM openjdk:14-alpine
-ARG ALLURE_VERSION='2.13.1'
+FROM alpine:3.24
+ARG ALLURE_VERSION=2.46.2
+
+RUN apk --no-cache add openjdk25-jre-headless unzip
 
 RUN wget https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/$ALLURE_VERSION/allure-commandline-${ALLURE_VERSION}.zip \
     && unzip allure-commandline-${ALLURE_VERSION}.zip \

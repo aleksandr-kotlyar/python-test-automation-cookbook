@@ -43,7 +43,7 @@ Choose a scenario:
 
 Requirements:
 
-- Python 3.14+
+- Python 3.15
 - pip
 - Docker, optional, for browser/Selenium examples
 - Allure CLI, optional, for local report generation

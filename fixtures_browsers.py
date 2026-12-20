@@ -1,4 +1,5 @@
 import logging
+import os
 
 import pytest
 from selene import Browser, Config
@@ -44,7 +45,7 @@ def custom_driver(t_browser):
     logging.debug('custom driver config start')
     if t_browser == 'chrome':
         driver = ChromeDriver(
-            service=ChromeService(ChromeDriverManager().install()),
+            service=ChromeService(os.environ.get('SE_CHROMEDRIVER') or ChromeDriverManager().install()),
             options=headless_chrome_options(),
         )
     else:

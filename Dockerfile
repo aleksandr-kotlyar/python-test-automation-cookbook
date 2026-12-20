@@ -1,6 +1,6 @@
-ARG ALLURE_VERSION=2.43.0
+ARG ALLURE_VERSION=2.46.2
 
-FROM python:3.14-alpine AS compile-image
+FROM python:3.15-alpine AS compile-image
 
 WORKDIR /app
 RUN apk --no-cache add \
@@ -15,7 +15,7 @@ RUN python -m venv "${VIRTUAL_ENV}"
 RUN pip install --upgrade pip setuptools wheel \
     && pip install --no-cache-dir -r requirements.txt
 
-FROM python:3.14-alpine AS build-image
+FROM python:3.15-alpine AS build-image
 ARG ALLURE_VERSION
 COPY --from=compile-image /opt/venv /opt/venv
 

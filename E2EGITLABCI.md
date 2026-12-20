@@ -126,14 +126,14 @@ stages:
 
 test:pytest:
   stage: test
-  image: python:3.14
+  image: python:3.15
   script:
     - pip install -r requirements.txt
     - pytest
 ```
 
 This works. It is also a good first learning step because everything is visible:
-GitLab pulls `python:3.14`, installs dependencies, and runs `pytest`.
+GitLab pulls `python:3.15`, installs dependencies, and runs `pytest`.
 
 Sometimes your tests need system dependencies too:
 
@@ -143,7 +143,7 @@ stages:
 
 test:pytest:
   stage: test
-  image: python:3.14
+  image: python:3.15
   script:
     - apt-get update
     - apt-get install -y gcc libpq-dev
@@ -178,7 +178,7 @@ it in test jobs.
 Example `Dockerfile`:
 
 ```dockerfile
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
@@ -203,9 +203,9 @@ Common choices:
 
 | Base image | Good for | Tradeoff |
 |---|---|---|
-| `python:3.14` | simple learning, broad compatibility | larger image |
-| `python:3.14-slim` | practical Python CI image | may need extra apt packages |
-| `python:3.14-alpine` | small images | musl libc can break native Python deps |
+| `python:3.15` | simple learning, broad compatibility | larger image |
+| `python:3.15-slim` | practical Python CI image | may need extra apt packages |
+| `python:3.15-alpine` | small images | musl libc can break native Python deps |
 | `ubuntu` / `debian` | familiar Linux package ecosystem | larger base |
 | `scratch` | static binaries | not practical for normal Python tests |
 | distroless/hardened | production runtime hardening | less convenient for debugging |

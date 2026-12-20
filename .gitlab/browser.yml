@@ -37,7 +37,12 @@ chrome:local:manual:
 #    BROWSER: 'chrome'
 #    REMOTE: ''
   extends: .browser
-  image: registry.gitlab.com/aleksandr-kotlyar/python_and_gitlab:python-3.7.6-slim-buster-chrome-85.0.4183.121-1-req
+  image: python:3.15-slim
+  variables:
+    SE_CHROMEDRIVER: /usr/bin/chromedriver
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends chromium chromium-driver
+    - !reference [.pytest_template, before_script]
   rules:
     - if: $BROWSER == "chrome" && $REMOTE==""
       when: manual

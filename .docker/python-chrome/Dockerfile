@@ -1,16 +1,11 @@
-# python-3.7.6-slim-buster-chrome-85.0.4183.121-1-req
-FROM python:3.7.6-slim-buster
+FROM python:3.15-slim
+ENV SE_CHROMEDRIVER=/usr/bin/chromedriver
 COPY requirements.txt /app/requirements.txt
 WORKDIR /app
-RUN apt-get update && apt-get -y install \
-    wget \
-    gnupg \
+RUN apt-get update && apt-get -y install --no-install-recommends \
+    chromium \
+    chromium-driver \
     gcc \
     libc-dev \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install --no-cache-dir -r requirements.txt
-
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
-    && sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' \
-    && apt-get update \
-    && apt-get install -y google-chrome-stable && rm -rf /var/lib/apt/lists/*
