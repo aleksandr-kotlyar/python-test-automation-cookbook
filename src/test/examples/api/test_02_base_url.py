@@ -1,3 +1,8 @@
+"""The same domain in every URL.
+
+What a pain to copy and paste it, type it or even see it over and over again.
+Let's put it in a constant and call it BASE_URL.
+"""
 # pylint: disable=missing-function-docstring
 import json
 
@@ -12,23 +17,17 @@ BASE_URL = 'https://httpbin.org'
 
 
 class TestApiLevelTwo:
-    """The same domain in every URL.
+    """Same two tests, same two requests.
 
-    I know you've already thought about extracting it somehow.
-    What a pain it is to copy and paste it, type it or even see it
-    over and over again in every single test.
-
-    And what if somebody changes it in a few places and forgets the rest?
-    How much time will you spend finding and fixing them all?
-
-    But first, take a look at what you already have and try to improve it.
-    Extract the base URL into a constant. Let's call it BASE_URL."""
+    Now how many lines do you have to change
+    if somebody changes the domain?
+    """
 
     def test_get(self):
         with open(RESOURCES_DIR / 'get.json', encoding='utf-8') as resource_file:
             schema = json.load(resource_file)
 
-        response = requests.get(f'{BASE_URL}/get', timeout=30)
+        response = requests.get(f'{BASE_URL}/get')
 
         assert response.status_code == 200
         jsonschema.validate(response.json(), schema)
@@ -37,7 +36,11 @@ class TestApiLevelTwo:
         with open(RESOURCES_DIR / 'patch.json', encoding='utf-8') as resource_file:
             schema = json.load(resource_file)
 
-        response = requests.patch(f'{BASE_URL}/patch', timeout=30)
+        response = requests.patch(f'{BASE_URL}/patch')
 
         assert response.status_code == 200
         jsonschema.validate(response.json(), schema)
+
+
+# Have a look at test_patch. You still have to put the URL together.
+# What if you could simply write patch('/patch')?

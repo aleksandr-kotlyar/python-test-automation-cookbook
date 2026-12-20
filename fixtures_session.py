@@ -1,12 +1,14 @@
 # pylint: disable=missing-function-docstring
 
+from collections.abc import Iterator
+
 import pytest
 
 from src.main.session import ApiSession
 
 
-@pytest.fixture(scope='session', autouse=True)
-def api_session() -> ApiSession:
+@pytest.fixture(scope='session')
+def api_session() -> Iterator[ApiSession]:
     with ApiSession() as session:
         yield session
 

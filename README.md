@@ -54,18 +54,18 @@ allure open reports/quick-start-report
 
 ## Next recipes
 
-| Recipe | What it demonstrates |
-|---|---|
-| [Evolution of API Tests in Python](src/test/examples/api/README.md) | Seven steps from direct HTTP requests to pytest fixtures and automatic Allure logging |
-| [Pytest in GitLab CI](E2EGITLABCI.md#first-example-install-dependencies-in-the-job) | Running automated tests inside GitLab pipelines |
-| [GitLab CI/CD and Docker](E2EGITLABCI.md) | Moving from basic jobs to Docker images, schedules, variables, and parallel test pipelines |
-| [GitLab artifacts](.gitlab/pytest.yml) | Saving test results for downstream jobs |
-| [Slack notifications](.gitlab/.gitlab-ci.yml) | Examples of pipeline and test notifications |
-| [Selenium in Docker](E2EGITLABCI.md#simple-selenium-service-job) | Running browser tests with a Selenium service |
-| [Allure reporting in CI](.gitlab/allure.yml) | Publishing Allure reports from GitLab CI |
-| [Code quality checks](.gitlab/linter.yml) | Running lint checks in CI with [`requirements-lint.txt`](requirements-lint.txt) |
-| [Azure Pipelines](azure-pipelines.yml) | Running pytest in Azure Pipelines |
-| [Sitemap checking](src/test/test_multiprocessor.py) | Checking links and HTTP statuses |
+| Recipe                                                                              | What it demonstrates                                                                                 |
+|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| [Evolution of API Tests in Python](src/test/examples/api/README.md)                 | Ten questions about the same two API tests. Try each experiment, then write a POST test of your own. |
+| [Pytest in GitLab CI](E2EGITLABCI.md#first-example-install-dependencies-in-the-job) | Running automated tests inside GitLab pipelines                                                      |
+| [GitLab CI/CD and Docker](E2EGITLABCI.md)                                           | Moving from basic jobs to Docker images, schedules, variables, and parallel test pipelines           |
+| [GitLab artifacts](.gitlab/pytest.yml)                                              | Saving test results for downstream jobs                                                              |
+| [Slack notifications](.gitlab/.gitlab-ci.yml)                                       | Examples of pipeline and test notifications                                                          |
+| [Selenium in Docker](E2EGITLABCI.md#simple-selenium-service-job)                    | Running browser tests with a Selenium service                                                        |
+| [Allure reporting in CI](.gitlab/allure.yml)                                        | Publishing Allure reports from GitLab CI                                                             |
+| [Code quality checks](.gitlab/linter.yml)                                           | Running lint checks in CI with [`requirements-lint.txt`](requirements-lint.txt)                      |
+| [Azure Pipelines](azure-pipelines.yml)                                              | Running pytest in Azure Pipelines                                                                    |
+| [Sitemap checking](src/test/test_multiprocessor.py)                                 | Checking links and HTTP statuses                                                                     |
 
 ## Design goals
 
