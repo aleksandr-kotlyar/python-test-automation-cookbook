@@ -56,6 +56,7 @@ allure open reports/quick-start-report
 
 | Recipe | What it demonstrates |
 |---|---|
+| [Evolution of API Tests in Python](src/test/examples/api/README.md) | Seven steps from direct HTTP requests to pytest fixtures and automatic Allure logging |
 | [Pytest in GitLab CI](E2EGITLABCI.md#first-example-install-dependencies-in-the-job) | Running automated tests inside GitLab pipelines |
 | [GitLab CI/CD and Docker](E2EGITLABCI.md) | Moving from basic jobs to Docker images, schedules, variables, and parallel test pipelines |
 | [GitLab artifacts](.gitlab/pytest.yml) | Saving test results for downstream jobs |
