@@ -1,0 +1,1 @@
+[{"uid":"4d764e04c2b804ea","name":"HTTPBIN GET \"/get\" matches schema \"get.json\"","time":{"start":1797770699883,"stop":1797770699885,"duration":2},"status":"passed","severity":"normal"},{"uid":"61e82374689ca5b","name":"HTTPBIN PATCH \"/patch\" matches schema \"patch.json\"","time":{"start":1797770699887,"stop":1797770699888,"duration":1},"status":"passed","severity":"normal"}]
