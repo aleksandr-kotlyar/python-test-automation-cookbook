@@ -23,57 +23,48 @@ This is not a single production-ready test framework.
 
 It is a collection of independent CI/CD testing examples that can be reused, adapted, or combined in real QA automation projects.
 
-## How to use this repository
-
-Choose a scenario:
-
-| Scenario | What it demonstrates |
-|---|---|
-| GitLab CI pytest execution | Running automated tests inside GitLab pipelines |
-| GitLab CI/CD and Docker | Moving from basic jobs to Docker images, schedules, variables, and parallel test pipelines |
-| GitLab artifacts | Passing and publishing test outputs between jobs |
-| Slack notifications | Sending pipeline/test feedback to team channels |
-| Selenium in Docker | Running browser tests in isolated containers |
-| Allure reporting | Producing readable test reports and logged steps |
-| Code quality checks | Running pylint and formatting checks in CI |
-| Azure Pipelines | Running pytest outside GitLab CI |
-| Sitemap checking | Validating public links and HTTP statuses |
-
 ## Quick start
 
-Requirements:
-
-- Python 3.15
-- pip
-- Docker, optional, for browser/Selenium examples
-- Allure CLI, optional, for local report generation
-
-Install dependencies:
+With a stable release of Python 3.15 and pip installed, run these commands from the repository root.
 
 ```bash
-python -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+pytest src/test/test_api.py
 ```
 
-Install lint and CI tooling:
+Expect `2 passed`. Pytest runs the same test for `GET /get` and `PATCH /patch`.
+The [`httpbin` fixture](fixtures_session.py) gives the test a stub whose `request()`
+method returns a predefined JSON payload for each case. The test validates each
+payload against its [JSON schema](src/test/resources). The run makes no network
+requests, opens no browser, and downloads no course files.
+
+### Generate your first Allure report
+
+With the virtual environment active and the [Allure 2 CLI](https://allurereport.org/docs/v2/install/)
+installed, run the same two cases again. The dedicated results directory is
+cleared before the run so the report only contains these two cases.
 
 ```bash
-pip install -r requirements-lint.txt
+pytest src/test/test_api.py --alluredir=reports/quick-start-results --clean-alluredir
+allure generate reports/quick-start-results --output reports/quick-start-report --clean
+allure open reports/quick-start-report
 ```
 
-Run tests:
+## Next recipes
 
-```bash
-pytest src/tests
-```
-
-## Generate Allure report
-
-```bash
-pytest --alluredir=reports src/tests
-allure serve reports
-```
+| Recipe | What it demonstrates |
+|---|---|
+| [Pytest in GitLab CI](E2EGITLABCI.md#first-example-install-dependencies-in-the-job) | Running automated tests inside GitLab pipelines |
+| [GitLab CI/CD and Docker](E2EGITLABCI.md) | Moving from basic jobs to Docker images, schedules, variables, and parallel test pipelines |
+| [GitLab artifacts](.gitlab/pytest.yml) | Saving test results for downstream jobs |
+| [Slack notifications](.gitlab/.gitlab-ci.yml) | Examples of pipeline and test notifications |
+| [Selenium in Docker](E2EGITLABCI.md#simple-selenium-service-job) | Running browser tests with a Selenium service |
+| [Allure reporting in CI](.gitlab/allure.yml) | Publishing Allure reports from GitLab CI |
+| [Code quality checks](.gitlab/linter.yml) | Running lint checks in CI with [`requirements-lint.txt`](requirements-lint.txt) |
+| [Azure Pipelines](azure-pipelines.yml) | Running pytest in Azure Pipelines |
+| [Sitemap checking](src/test/test_multiprocessor.py) | Checking links and HTTP statuses |
 
 ## Design goals
 
